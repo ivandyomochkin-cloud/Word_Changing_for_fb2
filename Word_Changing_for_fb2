@@ -1,0 +1,48 @@
+import re
+import xml.etree.ElementTree as ET
+
+input_file = "input.fb2"
+output_file = "output.fb2"
+
+replacements = {
+    "name_1": "changed_name1",
+    "name_2": "changed_name2",
+    "name_3": "changed_name3",
+    "name_4": "changed_name4",
+    "name_5": "changed_name5",
+    "name_6": "changed_name6"
+}
+
+def preserve_case(original, replacement):
+    if original.isupper():
+        return replacement.upper()
+    elif original.istitle():
+        return replacement.capitalize()
+    return replacement
+
+def replace_text(text):
+    if not text:
+        return text
+
+    for old, new in replacements.items():
+        pattern = re.compile(rf"\b{old}\b", re.IGNORECASE)
+        text = pattern.sub(
+            lambda m: preserve_case(m.group(), new),
+            text
+        )
+    return text
+
+# Parsing_FB2
+tree = ET.parse(input_file)
+root = tree.getroot()
+
+for elem in root.iter():
+    if elem.text:
+        elem.text = replace_text(elem.text)
+    if elem.tail:
+        elem.tail = replace_text(elem.tail)
+
+# Saving
+tree.write(output_file, encoding="utf-8", xml_declaration=True)
+
+print("FB2 успішно відредаговано")
