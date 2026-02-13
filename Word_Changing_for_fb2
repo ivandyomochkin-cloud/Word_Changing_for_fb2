@@ -45,4 +45,4 @@ for elem in root.iter():
 # Saving
 tree.write(output_file, encoding="utf-8", xml_declaration=True)
 
-print("FB2 успішно відредаговано")
+print("FB2 sucsessfully edited")
